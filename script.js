@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModals();
   initContactForm();
   initCopyEmail();
+  initDocumentCards();
+  initBackgroundMusic();
   initBackToTop();
 });
 
@@ -461,7 +463,219 @@ function initCopyEmail() {
 }
 
 /* =========================================================
-   10. Tombol Kembali ke Atas
+   10. Pemeriksaan Fallback Dokumen & Kredensial
+   ========================================================= */
+function initDocumentCards() {
+  const docCards = document.querySelectorAll('.doc-card[data-doc-src]');
+  if (docCards.length === 0) return;
+
+  const canProbe = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+  const setCardPending = (card, isPending) => {
+    const statusEl = card.querySelector('.doc-status');
+    const buttons = card.querySelectorAll('.doc-btn');
+    card.dataset.available = isPending ? 'false' : 'true';
+    card.classList.toggle('is-pending', isPending);
+
+    if (statusEl) {
+      statusEl.textContent = isPending ? 'Segera Hadir' : '';
+    }
+
+    buttons.forEach(btn => {
+      btn.setAttribute('aria-disabled', String(isPending));
+    });
+  };
+
+  const checkDocAvailability = async (src) => {
+    try {
+      const response = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+      return response.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  docCards.forEach(card => {
+    const src = card.getAttribute('data-doc-src');
+    if (!src) return;
+
+    if (canProbe) {
+      checkDocAvailability(src).then(available => {
+        setCardPending(card, !available);
+      });
+    }
+
+    card.querySelectorAll('.doc-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        if (!canProbe) return;
+
+        if (card.dataset.available === 'false') {
+          e.preventDefault();
+          showToast('Dokumen belum diunggah. Silakan minta salinan melalui ikkymchmd@gmail.com');
+          return;
+        }
+
+        if (card.dataset.available === undefined) {
+          e.preventDefault();
+          const available = await checkDocAvailability(src);
+          setCardPending(card, !available);
+
+          if (!available) {
+            showToast('Dokumen belum diunggah. Silakan minta salinan melalui ikkymchmd@gmail.com');
+            return;
+          }
+
+          if (btn.hasAttribute('download')) {
+            const tempLink = document.createElement('a');
+            tempLink.href = src;
+            tempLink.download = btn.getAttribute('download') || '';
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            tempLink.remove();
+          } else {
+            window.open(src, '_blank', 'noopener,noreferrer');
+          }
+        }
+      });
+    });
+  });
+}
+
+/* =========================================================
+   11. Pemutar Musik Latar (.mp3 Lokal + Smart Autoplay)
+   ========================================================= */
+function initBackgroundMusic() {
+  const audio = document.getElementById('bgm-audio');
+  const toggleBtn = document.getElementById('music-toggle-btn');
+  if (!audio || !toggleBtn) return;
+
+  const labelEl = toggleBtn.querySelector('.music-label');
+  const canProbe = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+  const src = audio.getAttribute('src') || 'assets/audio/bgm.mp3';
+
+  audio.volume = 0.35;
+
+  let isMissing = false;
+  let gestureListenerAttached = false;
+  const gestureEvents = ['click', 'pointerup', 'touchend', 'keydown'];
+
+  const updateUI = (playing) => {
+    toggleBtn.classList.toggle('is-playing', playing);
+    toggleBtn.setAttribute('aria-pressed', String(playing));
+    toggleBtn.setAttribute('aria-label', playing ? 'Jeda musik latar' : 'Putar musik latar');
+    toggleBtn.title = isMissing
+      ? 'File assets/audio/bgm.mp3 belum ditambahkan'
+      : (playing ? 'Jeda musik latar' : 'Putar musik latar');
+    if (labelEl) {
+      labelEl.textContent = isMissing ? 'Musik' : (playing ? 'Aktif' : 'Musik');
+    }
+  };
+
+  const markMissing = () => {
+    isMissing = true;
+    toggleBtn.classList.add('is-missing');
+    updateUI(false);
+    detachGestureFallback();
+  };
+
+  const onFirstGesture = (e) => {
+    if (toggleBtn.contains(e.target)) return;
+    if (isMissing || localStorage.getItem('bgmMuted') === 'true') {
+      detachGestureFallback();
+      return;
+    }
+    tryPlay(true);
+  };
+
+  const attachGestureFallback = () => {
+    if (gestureListenerAttached || isMissing) return;
+    gestureListenerAttached = true;
+    gestureEvents.forEach(evt => {
+      document.addEventListener(evt, onFirstGesture, { capture: true, passive: true });
+    });
+  };
+
+  const detachGestureFallback = () => {
+    if (!gestureListenerAttached) return;
+    gestureListenerAttached = false;
+    gestureEvents.forEach(evt => {
+      document.removeEventListener(evt, onFirstGesture, { capture: true });
+    });
+  };
+
+  const tryPlay = (silent = false) => {
+    if (isMissing) {
+      if (!silent) {
+        showToast('File musik belum ditambahkan. Simpan file MP3 di assets/audio/bgm.mp3');
+      }
+      return;
+    }
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          updateUI(true);
+          detachGestureFallback();
+          if (!silent) showToast('Musik latar diputar');
+        })
+        .catch(err => {
+          updateUI(false);
+          if (err && err.name === 'NotAllowedError') {
+            attachGestureFallback();
+          } else if (err && (err.name === 'NotSupportedError' || audio.error)) {
+            markMissing();
+            if (!silent) {
+              showToast('File musik belum ditambahkan. Simpan file MP3 di assets/audio/bgm.mp3');
+            }
+          }
+        });
+    }
+  };
+
+  audio.addEventListener('play', () => {
+    updateUI(true);
+    detachGestureFallback();
+  });
+  audio.addEventListener('pause', () => updateUI(false));
+  audio.addEventListener('error', markMissing);
+
+  toggleBtn.addEventListener('click', () => {
+    if (isMissing) {
+      showToast('File musik belum ditambahkan. Simpan file MP3 di assets/audio/bgm.mp3');
+      return;
+    }
+
+    if (audio.paused) {
+      localStorage.setItem('bgmMuted', 'false');
+      tryPlay(false);
+    } else {
+      localStorage.setItem('bgmMuted', 'true');
+      detachGestureFallback();
+      audio.pause();
+      showToast('Musik latar dijeda');
+    }
+  });
+
+  // Coba langsung putar saat halaman dimuat; jika diblokir browser,
+  // putar otomatis pada klik/tap/tombol pertama pengunjung di halaman.
+  updateUI(!audio.paused);
+  if (localStorage.getItem('bgmMuted') !== 'true') {
+    tryPlay(true);
+  }
+
+  // Jika file audio ternyata belum ada di server (404), tandai secara halus.
+  if (canProbe) {
+    fetch(src, { method: 'HEAD', cache: 'no-store' })
+      .then(res => {
+        if (!res.ok) markMissing();
+      })
+      .catch(() => {});
+  }
+}
+
+/* =========================================================
+   12. Tombol Kembali ke Atas
    ========================================================= */
 function initBackToTop() {
   const topBtn = document.getElementById('back-to-top-btn');
