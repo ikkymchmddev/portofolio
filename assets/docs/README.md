@@ -9,6 +9,7 @@ Letakkan file PDF/gambar dokumen di folder ini agar tombol **Lihat** dan **Unduh
 - `sertifikat-harisenin.jpg` — Bootcamp Kilat Full-Stack Web Developer — harisenin.com (22–23 Okt 2026)
 - `sertifikat-hacktiv8.jpg` — AI Productivity & AI API Integration for Developers — Hacktiv8 (Sep 2026)
 - `sertifikat-revou.jpg` — RevoU Coding Camp: Software Engineering — RevoU (Agu – Sep 2026)
+- `sk-kepengurusan-himatika.pdf` — SK Kepengurusan HIMATIKA Periode 2023–2024 (tombol unduh di kartu Wakil Ketua HIMATIKA)
 
 > Catatan: Jika Anda mengunggah file dalam format `.png` / `.jpg`, sesuaikan ekstensi `href`, `download`, dan `data-doc-src` pada kartu terkait di `index.html`.
 > Untuk pengujian status fallback file yang belum diunggah, jalankan lewat server lokal (mis. `php -S localhost:8000`) atau GitHub Pages.

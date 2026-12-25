@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initCopyEmail();
   initDocumentCards();
+  initTimelineDocumentation();
   initBackgroundMusic();
   initBackToTop();
 });
@@ -466,11 +467,19 @@ function initCopyEmail() {
    10. Pemeriksaan Fallback Dokumen & Kredensial
    ========================================================= */
 function initDocumentCards() {
-  const docCards = document.querySelectorAll('.doc-card[data-doc-src]');
-  if (docCards.length === 0) return;
-
   const canProbe = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
+  const checkDocAvailability = async (src) => {
+    try {
+      const response = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+      return response.ok;
+    } catch {
+      return false;
+    }
+  };
+
+  // Fallback untuk kartu di bagian Dokumen & Kredensial
+  const docCards = document.querySelectorAll('.doc-card[data-doc-src]');
   const setCardPending = (card, isPending) => {
     const statusEl = card.querySelector('.doc-status');
     const buttons = card.querySelectorAll('.doc-btn');
@@ -484,15 +493,6 @@ function initDocumentCards() {
     buttons.forEach(btn => {
       btn.setAttribute('aria-disabled', String(isPending));
     });
-  };
-
-  const checkDocAvailability = async (src) => {
-    try {
-      const response = await fetch(src, { method: 'HEAD', cache: 'no-store' });
-      return response.ok;
-    } catch {
-      return false;
-    }
   };
 
   docCards.forEach(card => {
@@ -539,10 +539,210 @@ function initDocumentCards() {
       });
     });
   });
+
+  // Fallback untuk tombol file tunggal (mis. SK Kepengurusan HIMATIKA)
+  document.querySelectorAll('a[data-file-src]').forEach(link => {
+    const src = link.getAttribute('data-file-src');
+    if (!src) return;
+
+    const statusEl = link.parentElement ? link.parentElement.querySelector('.doc-status') : null;
+    const missingMsg = link.getAttribute('data-missing-msg') || 'Dokumen belum diunggah. Silakan minta salinan melalui ikkymchmd@gmail.com';
+
+    const setLinkPending = (isPending) => {
+      link.dataset.available = isPending ? 'false' : 'true';
+      link.classList.toggle('is-pending', isPending);
+      link.setAttribute('aria-disabled', String(isPending));
+      if (statusEl) {
+        statusEl.textContent = isPending ? 'Segera Hadir' : '';
+        statusEl.classList.toggle('is-pending', isPending);
+      }
+    };
+
+    if (canProbe) {
+      checkDocAvailability(src).then(available => {
+        setLinkPending(!available);
+      });
+    }
+
+    link.addEventListener('click', async (e) => {
+      if (!canProbe) return;
+
+      if (link.dataset.available === 'false') {
+        e.preventDefault();
+        showToast(missingMsg);
+        return;
+      }
+
+      if (link.dataset.available === undefined) {
+        e.preventDefault();
+        const available = await checkDocAvailability(src);
+        setLinkPending(!available);
+
+        if (!available) {
+          showToast(missingMsg);
+          return;
+        }
+
+        if (link.hasAttribute('download')) {
+          const tempLink = document.createElement('a');
+          tempLink.href = src;
+          tempLink.download = link.getAttribute('download') || '';
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          tempLink.remove();
+        } else {
+          window.open(src, '_blank', 'noopener,noreferrer');
+        }
+      }
+    });
+  });
 }
 
 /* =========================================================
-   11. Pemutar Musik Latar (.mp3 Lokal + Smart Autoplay)
+   11. Slot Dokumentasi Gambar Timeline + Lightbox Preview
+   ========================================================= */
+const TIMELINE_DOCUMENTATION = {
+  magang: {
+    documentationImage: 'assets/experience/magang-isso.jpg',
+    documentationCaption: 'Dokumentasi magang di PT. Imfea Software Solusindo',
+    documentationAlt: 'Foto dokumentasi magang di PT. Imfea Software Solusindo (ISSO)'
+  },
+  himatika: {
+    documentationImage: 'assets/experience/himatika-2023-2024.jpg',
+    documentationCaption: 'Dokumentasi kegiatan & kepemimpinan HIMATIKA 2023–2024',
+    documentationAlt: 'Foto dokumentasi Wakil Ketua HIMATIKA 2023–2024'
+  },
+  itsnu: {
+    documentationImage: 'assets/experience/wisuda-itsnu-2026.jpg',
+    documentationCaption: 'Dokumentasi kelulusan S1 Informatika ITSNU Pekalongan',
+    documentationAlt: 'Foto dokumentasi kelulusan S1 Informatika ITSNU Pekalongan'
+  }
+};
+
+function initTimelineDocumentation() {
+  const items = document.querySelectorAll('.timeline-item[data-timeline-id]');
+  if (items.length === 0) return;
+
+  const lightbox = document.getElementById('doc-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+  const canProbe = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+  const openLightbox = (src, alt, caption) => {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || caption || 'Dokumentasi';
+    if (lightboxCaption) lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    if (lightboxImg) lightboxImg.src = '';
+    document.body.style.overflow = '';
+  };
+
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+      closeLightbox();
+    }
+  });
+
+  items.forEach(item => {
+    const id = item.getAttribute('data-timeline-id');
+    const meta = item.querySelector('.timeline-meta');
+    const data = TIMELINE_DOCUMENTATION[id];
+
+    // Anti-placeholder: do not render anything if documentationImage is empty/null.
+    if (!meta || !data || !data.documentationImage || !String(data.documentationImage).trim()) {
+      return;
+    }
+
+    const src = String(data.documentationImage).trim();
+
+    const mountDocCard = () => {
+      if (meta.querySelector('.timeline-doc-card')) return;
+
+      const figure = document.createElement('figure');
+      figure.className = 'timeline-doc-card glass-panel';
+
+      const mediaBtn = document.createElement('button');
+      mediaBtn.type = 'button';
+      mediaBtn.className = 'timeline-doc-media';
+      mediaBtn.setAttribute('aria-label', `Perbesar foto: ${data.documentationAlt || data.documentationCaption || id}`);
+
+      const img = document.createElement('img');
+      img.className = 'timeline-doc-img';
+      img.alt = data.documentationAlt || data.documentationCaption || 'Dokumentasi';
+
+      const zoomHint = document.createElement('span');
+      zoomHint.className = 'timeline-doc-zoom-hint';
+      zoomHint.setAttribute('aria-hidden', 'true');
+      zoomHint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg><span>Perbesar</span>';
+
+      mediaBtn.appendChild(img);
+      mediaBtn.appendChild(zoomHint);
+      figure.appendChild(mediaBtn);
+
+      if (data.documentationCaption) {
+        const figcaption = document.createElement('figcaption');
+        figcaption.className = 'timeline-doc-caption';
+        figcaption.textContent = data.documentationCaption;
+        figcaption.title = data.documentationCaption;
+        figure.appendChild(figcaption);
+      }
+
+      const removeDocCard = () => {
+        figure.remove();
+        meta.classList.remove('has-doc');
+      };
+
+      // Hide and remove entire card if image fails to load.
+      img.addEventListener('error', removeDocCard);
+      img.addEventListener('load', () => {
+        if (img.naturalWidth === 0) {
+          removeDocCard();
+          return;
+        }
+        if (!figure.isConnected) {
+          meta.appendChild(figure);
+          meta.classList.add('has-doc');
+        }
+      });
+
+      mediaBtn.addEventListener('click', () => {
+        openLightbox(src, data.documentationAlt, data.documentationCaption);
+      });
+
+      // Only append after load succeeds so broken image boxes never appear.
+      img.src = src;
+    };
+
+    if (canProbe) {
+      fetch(src, { method: 'HEAD', cache: 'no-store' })
+        .then(res => {
+          if (res.ok) mountDocCard();
+        })
+        .catch(() => {});
+    } else {
+      mountDocCard();
+    }
+  });
+}
+
+/* =========================================================
+   12. Pemutar Musik Latar (.mp3 Lokal + Smart Autoplay)
    ========================================================= */
 function initBackgroundMusic() {
   const audio = document.getElementById('bgm-audio');
