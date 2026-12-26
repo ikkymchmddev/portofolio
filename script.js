@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initActiveNav();
   initSkillFilters();
   initStatCounters();
+  renderProjects();
   initProjectModals();
   initContactForm();
   initCopyEmail();
@@ -208,108 +209,357 @@ function initStatCounters() {
 }
 
 /* =========================================================
-   7. Modal Rincian Proyek (Bahasa Indonesia)
+   7. Data & Renderer Dinamis Kartu Proyek + Modal Preview
+   Untuk menambah proyek baru, cukup tambahkan 1 objek ke array PROJECTS.
    ========================================================= */
-const PROJECT_DETAILS = {
-  ikkytoken: {
+const PROJECTS = [
+  {
+    id: 'ikkytoken',
     title: 'IkkyToken dApp: Smart Contracts & Web3',
     category: 'BLOCKCHAIN & WEB3',
     description: 'Aplikasi terdesentralisasi (dApp) yang mengintegrasikan Solidity Smart Contracts dengan antarmuka web modern menggunakan Hardhat dan React.js.',
+    previewImage: 'assets/projects/ikkytoken.jpg',
+    liveUrl: 'https://ikky-token-d-app.vercel.app',
+    repoUrl: 'https://github.com/ikkymchmddev/IkkyToken-DApp',
+    tech: ['Solidity', 'Hardhat', 'React.js'],
+    modalTech: ['Solidity', 'Hardhat', 'React.js', 'Ethers.js', 'Web3.js'],
     highlights: [
       'Penyusunan dan pengujian smart contract berbasis Solidity menggunakan framework Hardhat',
       'Integrasi dompet Web3 (MetaMask) untuk otorisasi dan penandatanganan transaksi on-chain',
       'Antarmuka pengguna interaktif dan responsif berbasis React.js dengan visualisasi data real-time',
       'Pengujian fungsionalitas dan keamanan smart contracts sebelum deployment ke jaringan uji (testnet)'
-    ],
-    tech: ['Solidity', 'Hardhat', 'React.js', 'Ethers.js', 'Web3.js'],
-    repo: 'https://github.com/ikkymchmddev/IkkyToken-DApp',
-    demo: 'https://ikky-token-d-app.vercel.app'
+    ]
   },
-  lestari: {
-    title: 'Lestari Pekalongan: Platform Edukasi & 3R',
-    category: 'WEB DEVELOPMENT',
-    description: 'Platform terpadu pengelolaan sampah, edukasi lingkungan, dan marketplace kerajinan daur ulang lokal berbasis CodeIgniter 4.',
-    highlights: [
-      'Arsitektur Model-View-Controller (MVC) yang modular dan terstruktur dengan CodeIgniter 4 & PHP',
-      'Manajemen basis data relasional MySQL untuk katalog kerajinan, pelaporan warga, dan transaksi',
-      'Fitur edukasi interaktif pemilahan sampah 3R (Reduce, Reuse, Recycle) untuk masyarakat lokal',
-      'Validasi form responsif dan navigasi yang dioptimalkan menggunakan JavaScript murni'
-    ],
-    tech: ['PHP', 'CodeIgniter 4', 'MySQL', 'JavaScript', 'HTML5/CSS3'],
-    repo: 'https://github.com/ikkymchmddev'
-  },
-  lspsertify: {
+  {
+    id: 'lspsertify',
     title: 'LSP Sertify: Sistem Manajemen Sertifikasi',
     category: 'SYSTEM INFORMATION',
     description: 'Sistem informasi untuk pengelolaan dan pengolahan data uji kompetensi serta sertifikasi profesi secara terstruktur dan efisien.',
+    previewImage: 'assets/projects/lsp-sertify.jpg',
+    liveUrl: 'https://lsp-sertify.vercel.app',
+    repoUrl: 'https://github.com/ikkymchmddev/lsp_sertify',
+    tech: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
     highlights: [
       'Digitalisasi alur registrasi asesi, penugasan asesor, dan penjadwalan uji kompetensi profesi',
       'Struktur database MySQL terorganisir untuk pengolahan nilai dan riwayat sertifikasi secara cepat',
       'Antarmuka dashboard informatif dan mudah digunakan dengan Bootstrap dan JavaScript',
       'Manajemen hak akses berbasis peran (Admin, Asesor, Asesi) demi akurasi dan keamanan data'
-    ],
-    tech: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
-    repo: 'https://github.com/ikkymchmddev/lsp_sertify',
-    demo: 'https://lsp-sertify.vercel.app'
+    ]
+  },
+  {
+    id: 'aiinvoice',
+    title: 'AI Invoice & Kwitansi Generator',
+    category: 'AI & WEB APP',
+    description: 'Aplikasi web full-stack ringan untuk membuat Invoice & Kwitansi format A4 dari deskripsi bahasa Indonesia menggunakan Gemini AI, lengkap dengan ekspor PDF, Excel, dan CSV.',
+    previewImage: 'assets/projects/ai-invoice.jpg',
+    liveUrl: 'https://ai-invoice-kwitansi-generator.vercel.app/',
+    repoUrl: 'https://github.com/ikkymchmddev/ai-invoice-kwitansi-generator',
+    tech: ['React', 'Gemini API', 'Tailwind CSS', 'jsPDF'],
+    modalTech: ['React', 'Vite', 'Tailwind CSS', 'Gemini API', 'jsPDF', 'SheetJS'],
+    highlights: [
+      'AI parsing bahasa natural via Vercel Serverless Function (/api/generate-invoice) dengan output JSON terstruktur',
+      'Fallback mode demo otomatis dengan parser lokal jika berjalan tanpa GEMINI_API_KEY',
+      'Mendukung pengaturan diskon, DP, pajak, metode pembayaran, dan catatan transaksi',
+      'Ekspor instan ke dokumen PDF A4 (jsPDF), spreadsheet Excel (.xlsx), dan CSV (SheetJS)'
+    ]
+  },
+  {
+    id: 'menukita',
+    title: 'MenuKita QR: Menu Digital & Bio-Link UMKM',
+    category: 'WEB APP & SAAS',
+    description: 'Aplikasi web multi-user untuk pemilik UMKM login, mengelola banyak toko/cabang, mengunggah foto produk ke cloud, menerima pesanan via WhatsApp, serta mencetak QR Code link pendek.',
+    previewImage: 'assets/projects/menukita.jpg',
+    liveUrl: 'https://generator-menu-digital-qr-dan-bio-l.vercel.app/',
+    repoUrl: 'https://github.com/ikkymchmddev/Generator-Menu-Digital-QR-dan-Bio-Link-UMKM',
+    tech: ['React', 'Vite', 'Supabase', 'QR Code'],
+    modalTech: ['React', 'Vite', 'Tailwind CSS', 'Supabase', 'QR Code'],
+    highlights: [
+      'Autentikasi email/password dan multi-toko berbasis Supabase dengan Row Level Security (RLS)',
+      'Katalog publik tanpa perlu login saat pelanggan memindai QR Code atau membuka link toko',
+      'Kompresi dan penyimpanan logo serta foto produk otomatis ke Supabase Storage',
+      'Pembuatan QR Code instan dan alur pemesanan terintegrasi langsung ke WhatsApp'
+    ]
+  },
+  {
+    id: 'camscanner',
+    title: 'Web CamScanner: Document Scanner & PDF Builder',
+    category: 'WEB UTILITY',
+    description: 'Pemindai dokumen 100% client-side langsung di browser tanpa backend sehingga privasi terjaga, lengkap dengan koreksi perspektif 4 titik, filter scan, OCR opsional, dan ekspor PDF multi-halaman.',
+    previewImage: 'assets/projects/camscanner.jpg',
+    liveUrl: 'https://scannerby-ikkymchmd.vercel.app/',
+    repoUrl: 'https://github.com/ikkymchmddev/Web-CamScanner-Document-Scanner-dan-PDF-Builder',
+    tech: ['React', 'Canvas API', 'jsPDF', 'Tesseract.js'],
+    modalTech: ['React', 'Vite', 'Tailwind CSS', 'Canvas API', 'jsPDF', 'Tesseract.js'],
+    highlights: [
+      'Input gambar fleksibel lewat drag-and-drop, file upload, maupun kamera HP (capture environment)',
+      'Editor crop perspektif 4 titik dengan loupe kaca pembesar presisi dan deteksi tepi otomatis',
+      'Filter peningkatan kualitas dokumen serta fitur OCR opsional berbasis Tesseract.js',
+      'Penyusunan dan ekspor PDF multi-halaman instan menggunakan jsPDF langsung di perangkat pengguna'
+    ]
+  },
+  {
+    id: 'wlp',
+    title: 'Lestari Pekalongan (WLP): 1 Desa 1 Bank Sampah',
+    category: 'FULL-STACK WEB',
+    description: 'Platform edukasi pilah sampah, pelacakan donasi, direktori Bank Sampah desa, dan e-commerce produk daur ulang Kabupaten Pekalongan berbasis Next.js 16 & Supabase.',
+    previewImage: 'assets/projects/lestari-wlp.jpg',
+    liveUrl: 'https://website-lestari-pekalongan.vercel.app/',
+    repoUrl: 'https://github.com/ikkymchmddev/Website-Lestari-Pekalongan',
+    tech: ['Next.js 16', 'TypeScript', 'Supabase', 'Tailwind CSS'],
+    modalTech: ['Next.js 16', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Zod'],
+    highlights: [
+      'Arsitektur cloud-native Next.js 16 (App Router) + TypeScript + Tailwind CSS v4',
+      'Database Supabase PostgreSQL (9 tabel inti, view agregasi, dan Row Level Security)',
+      'Autentikasi & RBAC 3 peran (warga, pkk_desa, admin_kabupaten) dengan @supabase/ssr',
+      'Manajemen media di Supabase Storage untuk edukasi, katalog produk, dan bukti donasi'
+    ]
   }
-};
+];
+
+function getProjectCategoryIcon(category = '') {
+  const key = category.toUpperCase();
+  if (key.includes('BLOCKCHAIN') || key.includes('WEB3')) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>';
+  }
+  if (key.includes('AI')) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path></svg>';
+  }
+  if (key.includes('UTILITY') || key.includes('TOOL')) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="8" y1="14" x2="16" y2="14"></line></svg>';
+  }
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>';
+}
+
+function getDisplayHost(url, fallback) {
+  if (!url) return fallback || 'preview';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return fallback || 'preview';
+  }
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function buildPreviewViewport(project, isLazy = true) {
+  const hasImg = Boolean(project.previewImage && String(project.previewImage).trim());
+  const fallbackClass = hasImg ? '' : 'is-fallback';
+  const safeTitle = escapeHtml(project.title);
+  const safeCategory = escapeHtml(project.category);
+  const safeImg = hasImg ? escapeHtml(project.previewImage) : '';
+
+  return `
+    <div class="project-preview-viewport ${fallbackClass}">
+      ${hasImg ? `<img src="${safeImg}" alt="Preview ${safeTitle}" class="project-preview-img"${isLazy ? ' loading="lazy"' : ''} />` : ''}
+      <div class="project-preview-fallback" aria-hidden="${hasImg ? 'true' : 'false'}">
+        ${getProjectCategoryIcon(project.category)}
+        <span class="project-preview-fallback-title">${safeTitle}</span>
+        <span class="project-preview-fallback-cat">${safeCategory}</span>
+      </div>
+    </div>
+  `;
+}
+
+function bindPreviewImageFallbacks(root) {
+  if (!root) return;
+  root.querySelectorAll('.project-preview-img').forEach(img => {
+    const viewport = img.closest('.project-preview-viewport');
+    const fallbackEl = viewport ? viewport.querySelector('.project-preview-fallback') : null;
+    const activateFallback = () => {
+      if (viewport) viewport.classList.add('is-fallback');
+      if (fallbackEl) fallbackEl.setAttribute('aria-hidden', 'false');
+    };
+    img.addEventListener('error', activateFallback);
+    if (img.complete && img.naturalWidth === 0) activateFallback();
+  });
+}
+
+function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  if (!grid) return;
+
+  const githubIcon = '<svg viewBox="0 0 24 24" fill="currentColor" class="sm-icon"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>';
+
+  grid.innerHTML = PROJECTS.map(project => {
+    const safeId = escapeHtml(project.id);
+    const safeTitle = escapeHtml(project.title);
+    const safeCat = escapeHtml(project.category);
+    const safeDesc = escapeHtml(project.description);
+    const safeRepo = escapeHtml(project.repoUrl || 'https://github.com/ikkymchmddev');
+    const hostLabel = escapeHtml(getDisplayHost(project.liveUrl, project.category.toLowerCase()));
+    const browserBar = `
+      <div class="project-browser-bar" aria-hidden="true">
+        <span class="browser-dots"><span></span><span></span><span></span></span>
+        <span class="browser-url">${hostLabel}</span>
+      </div>
+    `;
+    const previewInner = `${browserBar}${buildPreviewViewport(project, true)}`;
+    const previewWrapper = project.liveUrl
+      ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="project-preview-frame" title="Buka Live Demo: ${safeTitle}">${previewInner}</a>`
+      : `<div class="project-preview-frame">${previewInner}</div>`;
+
+    return `
+      <article class="project-card glass-panel" id="project-${safeId}">
+        ${previewWrapper}
+        <div class="project-body">
+          <span class="project-badge">${safeCat}</span>
+          <h3 class="project-title">${safeTitle}</h3>
+          <p class="project-description">${safeDesc}</p>
+          <div class="project-tags">
+            ${(project.tech || []).map(t => `<span class="tech-tag">${escapeHtml(t)}</span>`).join('')}
+          </div>
+          <div class="project-links">
+            <a href="${safeRepo}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+              ${githubIcon}
+              <span>Lihat Kode</span>
+            </a>
+            <button type="button" class="btn btn-sm btn-primary project-details-btn" data-project="${safeId}">
+              <span>Detail Lengkap</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  bindPreviewImageFallbacks(grid);
+}
 
 function initProjectModals() {
   const modalBackdrop = document.getElementById('project-modal');
   const modalContent = document.getElementById('modal-content-body');
   const closeBtn = document.getElementById('modal-close-btn');
-  const detailButtons = document.querySelectorAll('.project-details-btn');
+  const grid = document.getElementById('projects-grid');
 
   if (!modalBackdrop || !modalContent) return;
 
-  detailButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const projectKey = btn.getAttribute('data-project');
-      const data = PROJECT_DETAILS[projectKey];
-      if (!data) return;
+  const openProjectModal = (projectId) => {
+    const data = PROJECTS.find(p => p.id === projectId);
+    if (!data) return;
 
-      modalContent.innerHTML = `
-        <span class="project-badge" style="margin-bottom: 12px; display: inline-block;">${data.category}</span>
-        <h3 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 16px; color: var(--text-primary);">${data.title}</h3>
-        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">${data.description}</p>
-        
-        <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;">Sorotan Arsitektur & Fitur Utama:</h4>
-        <ul style="list-style: disc; margin-left: 20px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6;">
-          ${data.highlights.map(h => `<li style="margin-bottom: 6px;">${h}</li>`).join('')}
+    const hasLive = Boolean(data.liveUrl && String(data.liveUrl).trim());
+    const safeTitle = escapeHtml(data.title);
+    const safeCat = escapeHtml(data.category);
+    const safeDesc = escapeHtml(data.description);
+    const safeRepo = escapeHtml(data.repoUrl || 'https://github.com/ikkymchmddev');
+    const safeLive = hasLive ? escapeHtml(data.liveUrl) : '';
+    const techList = data.modalTech || data.tech || [];
+    const hostLabel = escapeHtml(getDisplayHost(data.liveUrl, data.category.toLowerCase()));
+
+    modalContent.innerHTML = `
+      ${hasLive ? `
+      <div class="modal-tabs" role="tablist" aria-label="Mode pratinjau proyek">
+        <button type="button" class="modal-tab-btn active" role="tab" aria-selected="true" data-modal-tab="overview">Preview &amp; Detail</button>
+        <button type="button" class="modal-tab-btn" role="tab" aria-selected="false" data-modal-tab="live">Live Preview</button>
+      </div>` : ''}
+
+      <div class="modal-overview-panel${hasLive ? '' : ' no-tabs'}" id="modal-overview-panel">
+        <div class="modal-preview-box">
+          <div class="project-browser-bar" aria-hidden="true">
+            <span class="browser-dots"><span></span><span></span><span></span></span>
+            <span class="browser-url">${hostLabel}</span>
+          </div>
+          ${buildPreviewViewport(data, false)}
+        </div>
+
+        <span class="project-badge" style="margin-bottom: 12px; display: inline-block;">${safeCat}</span>
+        <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; color: var(--text-primary);">${safeTitle}</h3>
+        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 18px;">${safeDesc}</p>
+
+        <h4 style="font-size: 0.98rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;">Sorotan Arsitektur &amp; Fitur Utama:</h4>
+        <ul style="list-style: disc; margin-left: 20px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; font-size: 0.92rem;">
+          ${(data.highlights || []).map(h => `<li style="margin-bottom: 6px;">${escapeHtml(h)}</li>`).join('')}
         </ul>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;">
-          ${data.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;">
+          ${techList.map(t => `<span class="tech-tag">${escapeHtml(t)}</span>`).join('')}
         </div>
+      </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-          <a href="${data.repo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-            <span>Lihat Repositori di GitHub</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-          ${data.demo ? `
-          <a href="${data.demo}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            <span>Kunjungi Live Demo</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>` : ''}
+      ${hasLive ? `
+      <div class="modal-live-panel" id="modal-live-panel">
+        <div class="modal-iframe-wrap">
+          <iframe class="modal-iframe" id="modal-live-iframe" title="Live Preview ${safeTitle}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
         </div>
-      `;
+        <div class="modal-iframe-note">
+          <span>Jika pratinjau tidak tampil karena pembatasan embed situs tujuan, silakan buka langsung di tab baru.</span>
+          <a href="${safeLive}" target="_blank" rel="noopener noreferrer">Buka di tab baru &nearr;</a>
+        </div>
+      </div>` : ''}
 
-      modalBackdrop.classList.add('open');
-      modalBackdrop.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="${safeRepo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <span>Lihat Repositori di GitHub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+        ${hasLive ? `
+        <a href="${safeLive}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <span>Buka Live Demo</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>` : ''}
+      </div>
+    `;
+
+    bindPreviewImageFallbacks(modalContent);
+
+    if (hasLive) {
+      const tabs = modalContent.querySelectorAll('.modal-tab-btn');
+      const overviewPanel = modalContent.querySelector('#modal-overview-panel');
+      const livePanel = modalContent.querySelector('#modal-live-panel');
+      const iframe = modalContent.querySelector('#modal-live-iframe');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-modal-tab');
+          tabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          if (target === 'live') {
+            overviewPanel.classList.add('hidden');
+            livePanel.classList.add('active');
+            if (iframe && !iframe.src) iframe.src = data.liveUrl;
+          } else {
+            livePanel.classList.remove('active');
+            overviewPanel.classList.remove('hidden');
+          }
+        });
+      });
+    }
+
+    modalBackdrop.classList.add('open');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  // Delegasi klik supaya kartu baru hasil render dinamis otomatis aktif
+  if (grid) {
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.project-details-btn');
+      if (!btn) return;
+      openProjectModal(btn.getAttribute('data-project'));
     });
-  });
+  }
 
   const closeModal = () => {
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
+    const iframe = modalContent.querySelector('#modal-live-iframe');
+    if (iframe) iframe.removeAttribute('src');
     document.body.style.overflow = '';
   };
 
@@ -749,7 +999,6 @@ function initBackgroundMusic() {
   const toggleBtn = document.getElementById('music-toggle-btn');
   if (!audio || !toggleBtn) return;
 
-  const labelEl = toggleBtn.querySelector('.music-label');
   const canProbe = window.location.protocol === 'http:' || window.location.protocol === 'https:';
   const src = audio.getAttribute('src') || 'assets/audio/bgm.mp3';
 
@@ -762,13 +1011,10 @@ function initBackgroundMusic() {
   const updateUI = (playing) => {
     toggleBtn.classList.toggle('is-playing', playing);
     toggleBtn.setAttribute('aria-pressed', String(playing));
-    toggleBtn.setAttribute('aria-label', playing ? 'Jeda musik latar' : 'Putar musik latar');
+    toggleBtn.setAttribute('aria-label', playing ? 'Nonaktifkan musik latar' : 'Nyalakan musik latar');
     toggleBtn.title = isMissing
       ? 'File assets/audio/bgm.mp3 belum ditambahkan'
-      : (playing ? 'Jeda musik latar' : 'Putar musik latar');
-    if (labelEl) {
-      labelEl.textContent = isMissing ? 'Musik' : (playing ? 'Aktif' : 'Musik');
-    }
+      : (playing ? 'Klik untuk menonaktifkan musik latar' : 'Klik untuk menyalakan musik latar');
   };
 
   const markMissing = () => {
@@ -817,7 +1063,7 @@ function initBackgroundMusic() {
         .then(() => {
           updateUI(true);
           detachGestureFallback();
-          if (!silent) showToast('Musik latar diputar');
+          if (!silent) showToast('Musik latar diaktifkan');
         })
         .catch(err => {
           updateUI(false);
@@ -853,7 +1099,7 @@ function initBackgroundMusic() {
       localStorage.setItem('bgmMuted', 'true');
       detachGestureFallback();
       audio.pause();
-      showToast('Musik latar dijeda');
+      showToast('Musik latar dinonaktifkan');
     }
   });
 
