@@ -1593,6 +1593,13 @@ textarea {
   align-items: center;
 }
 
+.timeline-content p.timeline-doc-note {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+  align-self: flex-start;
+}
+
 @media (max-width: 768px) {
   .timeline {
     padding-left: 36px;

@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>CV ATS - Rizqi Muchamad Anafis Tontowi, S.Kom</title>
+  <title>CV - Rizqi Muchamad Anafis Tontowi</title>
   <style>
     @page {
       size: A4;
-      margin: 10mm 14mm 10mm 14mm;
+      margin: 10mm 13.5mm 10mm 13.5mm;
     }
-    
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -16,173 +16,177 @@
     }
 
     body {
-      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-      font-size: 9pt;
-      line-height: 1.35;
-      color: #111827;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9.4pt;
+      line-height: 1.34;
+      color: #111111;
       background-color: #ffffff;
-      -webkit-font-smoothing: antialiased;
     }
 
     .cv-container {
       width: 100%;
-      max-width: 800px;
+      max-width: 794px;
       margin: 0 auto;
+    }
+
+    a {
+      color: #0b4f8a;
+      text-decoration: underline;
     }
 
     /* Header */
     .header {
       text-align: center;
-      border-bottom: 1.5pt solid #1e293b;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .name {
-      font-size: 17pt;
+      font-size: 13pt;
       font-weight: bold;
-      letter-spacing: -0.01em;
-      color: #0f172a;
+      color: #000000;
       margin-bottom: 2px;
-      text-transform: uppercase;
     }
 
-    .title {
-      font-size: 10pt;
-      font-weight: 700;
-      color: #2563eb;
-      margin-bottom: 4px;
+    .contact-line {
+      font-size: 9pt;
+      color: #111111;
+      line-height: 1.4;
     }
 
-    .contact-info {
-      font-size: 8.5pt;
-      color: #334155;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 10px;
+    /* Summary */
+    .summary {
+      text-align: justify;
+      margin-bottom: 10px;
+      font-size: 9.2pt;
+      line-height: 1.36;
     }
 
-    .contact-info a {
-      color: #0f172a;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .contact-info span.separator {
-      color: #94a3b8;
-    }
-
-    /* Section */
+    /* Sections */
     .section {
       margin-bottom: 7px;
     }
 
     .section-title {
-      font-size: 9.5pt;
+      font-size: 9.2pt;
       font-weight: bold;
       text-transform: uppercase;
-      color: #0f172a;
-      border-bottom: 1pt solid #cbd5e1;
-      padding-bottom: 2px;
-      margin-bottom: 4px;
-      letter-spacing: 0.05em;
+      color: #000000;
+      border-bottom: 1pt solid #000000;
+      padding-bottom: 1.5px;
+      margin-bottom: 3.5px;
+      letter-spacing: 0.02em;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
-    /* Summary */
-    .summary-text {
-      text-align: justify;
-      color: #1f2937;
-      line-height: 1.38;
-      font-size: 8.75pt;
+    /* Entries */
+    .entry {
+      margin-bottom: 4.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
-    /* Item block */
-    .item-block {
-      margin-bottom: 4px;
+    .entry:last-child {
+      margin-bottom: 0;
     }
 
-    .item-header {
+    .entry-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-weight: bold;
+      color: #000000;
+      font-size: 9.05pt;
+    }
+
+    .entry-date {
+      font-weight: bold;
+      font-size: 8.8pt;
+      color: #000000;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-sub {
+      font-size: 8.95pt;
+      color: #111111;
       margin-bottom: 1px;
     }
 
-    .item-title {
-      font-weight: bold;
-      color: #0f172a;
-      font-size: 9pt;
+    .entry-links {
+      font-size: 8.15pt;
+      color: #333333;
+      margin-bottom: 1px;
     }
 
-    .item-date {
-      font-size: 8.5pt;
-      font-weight: 600;
-      color: #475569;
-      white-space: nowrap;
+    .entry-links a {
+      color: #0b4f8a;
     }
 
-    .item-sub {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-style: italic;
-      color: #334155;
-      font-size: 8.5pt;
-      margin-bottom: 2px;
-    }
-
-    .item-location {
-      font-style: normal;
-      font-size: 8pt;
-      color: #64748b;
-    }
-
-    /* Bullet points */
-    .bullet-list {
+    /* Bullets */
+    ul.bullets {
       margin-left: 15px;
       margin-top: 1px;
-      margin-bottom: 2px;
     }
 
-    .bullet-list li {
-      margin-bottom: 1.5px;
-      color: #1f2937;
+    ul.bullets li {
+      font-size: 8.85pt;
+      line-height: 1.27;
+      margin-bottom: 1px;
       text-align: justify;
-      line-height: 1.32;
-      font-size: 8.75pt;
     }
 
     /* Skills */
-    .skills-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 8.75pt;
-    }
-
-    .skills-table td {
-      padding: 1.5px 0;
-      vertical-align: top;
-    }
-
-    .skills-category {
+    .skills-subheading {
       font-weight: bold;
-      color: #0f172a;
-      width: 150px;
-      padding-right: 6px;
+      font-size: 9pt;
+      color: #000000;
+      margin-top: 2px;
+      margin-bottom: 1px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
-    .skills-list {
-      color: #1f2937;
+    /* Certifications compact rows */
+    ul.cert-list {
+      margin-left: 15px;
+      margin-top: 1.5px;
+    }
+
+    ul.cert-list li {
+      font-size: 8.85pt;
+      line-height: 1.27;
+      margin-bottom: 1.5px;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .cert-date {
+      font-size: 8.8pt;
+      color: #111111;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     @media print {
       body {
-        background: none;
+        background: #ffffff;
       }
       .cv-container {
-        width: 100%;
         max-width: none;
+      }
+      .page-break {
+        break-before: page;
+        page-break-before: always;
       }
     }
   </style>
@@ -191,139 +195,256 @@
   <div class="cv-container">
     <!-- Header -->
     <header class="header">
-      <h1 class="name">Rizqi Muchamad Anafis Tontowi, S.Kom</h1>
-      <div class="title">Software Engineer | Web Developer | Blockchain & Web3 Enthusiast</div>
-      <div class="contact-info">
-        <span>📍 Pekalongan, Jawa Tengah</span>
-        <span class="separator">•</span>
-        <span>✉️ ikkymchmd@gmail.com</span>
-        <span class="separator">•</span>
-        <span>🔗 <a href="https://www.linkedin.com/in/ikkymchmd">linkedin.com/in/ikkymchmd</a></span>
-        <span class="separator">•</span>
-        <span>💻 <a href="https://github.com/ikkymchmddev">github.com/ikkymchmddev</a></span>
-        <span class="separator">•</span>
-        <span>🌐 <a href="https://ikkymchmddev.github.io/portofolio/">ikkymchmddev.github.io/portofolio</a></span>
+      <div class="name">Rizqi Muchamad Anafis Tontowi</div>
+      <div class="contact-line">
+        Pekalongan, Jawa Tengah, ID | +62 87829451012 | <a href="mailto:ikkymchmd@gmail.com">ikkymchmd@gmail.com</a>
+      </div>
+      <div class="contact-line">
+        <a href="https://www.linkedin.com/in/ikkymchmd">linkedin.com/in/ikkymchmd</a> |
+        <a href="https://github.com/ikkymchmddev">github.com/ikkymchmddev</a> |
+        <a href="https://ikkymchmddev.github.io/portofolio/">ikkymchmddev.github.io/portofolio</a>
       </div>
     </header>
 
     <!-- Ringkasan Profesional -->
-    <section class="section">
-      <h2 class="section-title">Ringkasan Profesional</h2>
-      <p class="summary-text">
-        Sarjana Informatika lulusan ITSNU Pekalongan (IPK 3,58/4,00) dengan fokus keahlian di bidang <strong>Web Development</strong> (PHP, CodeIgniter 4, JavaScript, MySQL) dan pengembangan perangkat lunak berbasis <strong>Blockchain</strong> (Solidity, Smart Contracts, Hardhat, Web3 dApp). Memiliki pengalaman magang industri dalam perancangan aplikasi web terstruktur, implementasi basis data relasional, serta pengujian fungsionalitas sistem. Meraih predikat <strong>Mahasiswa Terbaik Non-Akademik</strong> serta aktif dalam kepemimpinan organisasi teknologi kampus. Siap berkontribusi optimal sebagai Software Engineer.
-      </p>
-    </section>
+    <p class="summary">
+      Sarjana Informatika dari ITSNU Pekalongan (IPK 3,58/4,00) dengan keahlian mendalam di bidang web development (PHP, CodeIgniter 4, JavaScript, React.js, Next.js) dan pengembangan perangkat lunak berbasis blockchain (Solidity, Smart Contracts, Web3 dApp), serta keahlian <em>vibe coding</em>, <em>prompt engineering</em>, dan otomatisasi alur kerja berbasis LLM (Gemini, ChatGPT, Claude). Memiliki pengalaman praktis dalam perancangan sistem informasi, manajemen basis data MySQL &amp; PostgreSQL/Supabase, serta integrasi frontend dan smart contracts menggunakan Hardhat dan React.js. Selain kompetensi akademis dan teknis, saya aktif dalam organisasi intra maupun ekstra kampus, meraih penghargaan sebagai Mahasiswa Terbaik Non-Akademik, serta terampil mengoperasikan Microsoft Office (Word, Excel, dan PowerPoint) untuk pengolahan data, penyusunan dokumen, dan presentasi. Terbiasa menggunakan Git, VS Code, Postman, dan AI coding assistants. Berkomitmen berkarier di industri teknologi sebagai Web Developer, Blockchain Developer, Software Engineer, maupun posisi produktivitas dan administrasi digital.
+    </p>
 
     <!-- Pendidikan -->
     <section class="section">
       <h2 class="section-title">Pendidikan</h2>
-      <div class="item-block">
-        <div class="item-header">
-          <span class="item-title">Institut Teknologi dan Sains Nahdlatul Ulama (ITSNU) Pekalongan</span>
-          <span class="item-date">2022 – 2026</span>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Institut Teknologi dan Sains Nahdlatul Ulama Pekalongan | Sarjana Informatika</span>
+          <span class="entry-date">Agustus 2022 - Juni 2026</span>
         </div>
-        <div class="item-sub">
-          <span>Sarjana Komputer (S.Kom) - Teknik Informatika | IPK: 3,58 / 4,00</span>
-          <span class="item-location">Kedungwuni, Pekalongan</span>
+        <div class="entry-sub">Current GPA : 3,58 / 4,00 (Cumlaude)</div>
+        <div class="entry-sub">Spesialisasi : Web Development &amp; Software Engineering</div>
+      </div>
+    </section>
+
+    <!-- Riset dan Publikasi Ilmiah -->
+    <section class="section">
+      <h2 class="section-title">Riset dan Publikasi Ilmiah</h2>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Peneliti Utama | Proyek Tugas Akhir / Skripsi</span>
+          <span class="entry-date">November 2025 - Juni 2026</span>
         </div>
-        <ul class="bullet-list">
-          <li><strong>Predikat Kelulusan</strong>: Lulus Sangat Memuaskan dengan konsentrasi Rekayasa Perangkat Lunak dan Blockchain.</li>
-          <li><strong>Prestasi</strong>: Dianugerahi penghargaan sebagai <em>Mahasiswa Terbaik Non-Akademik</em> atas dedikasi dan kontribusi aktif.</li>
+        <div class="entry-sub">Publikasi: Penulis Utama Mengenai Analisis dan Keamanan Smart Contract Berbasis ERC-20</div>
+        <ul class="bullets">
+          <li>Judul: &ldquo;Perancangan dan Implementasi Smart Contract Token Kripto (ERC-20) yang Menerapkan Fungsi Owner-Renounce Permanen untuk Mencegah Kontrol Sentralistik&rdquo;.</li>
+          <li>Merancang, mengembangkan, dan menguji protokol smart contract berbasis jaringan Ethereum menggunakan Solidity, Hardhat, dan OpenZeppelin untuk mengevaluasi tingkat keamanan serta fungsionalitas <em>permanent owner-renounce</em>.</li>
+          <li>Menganalisis parameter eksekusi transaksi, manajemen gas, serta mengintegrasikan smart contract dengan antarmuka frontend dApp menggunakan React.js dan Ethers.js guna memastikan desentralisasi yang optimal.</li>
         </ul>
       </div>
     </section>
 
-    <!-- Pengalaman Kerja & Magang -->
+    <!-- Pengalaman Magang -->
     <section class="section">
-      <h2 class="section-title">Pengalaman Kerja & Magang</h2>
-      <div class="item-block">
-        <div class="item-header">
-          <span class="item-title">PT. Imfea Software Solusindo (ISSO) — Software Engineer Intern</span>
-          <span class="item-date">Februari 2025 – Maret 2025</span>
+      <h2 class="section-title">Pengalaman Magang</h2>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">PT. Imfea Software Solusindo (ISSO) - Pekalongan, Indonesia</span>
+          <span class="entry-date">November 2025 - November 2025</span>
         </div>
-        <ul class="bullet-list">
-          <li>Berkontribusi dalam perancangan dan implementasi fitur modul web berbasis PHP dan framework CodeIgniter.</li>
-          <li>Melaksanakan pengujian fungsionalitas fitur (functional testing) dan debugging untuk menjaga stabilitas sistem aplikasi.</li>
-          <li>Mengoptimalkan integrasi komponen antarmuka dengan endpoint backend serta memelihara dokumentasi teknis sistem.</li>
-          <li>Berpartisipasi aktif dalam sesi review kode tim dan manajemen repositori menggunakan Git Version Control.</li>
+        <div class="entry-sub"><em>Staff Magang divisi Web Developers</em></div>
+        <ul class="bullets">
+          <li>Mengembangkan dan mengimplementasikan fitur Rapat Anggota Tahunan (RAT) secara mandiri maupun tim menggunakan framework CodeIgniter 4 (CI4) untuk mendukung sistem administrasi dan pelaporan digital.</li>
+          <li>Merancang struktur basis data, mengoptimalkan query MySQL, serta membangun alur logika fungsional untuk pengolahan data rapat dan manajemen pengguna.</li>
+          <li>Melakukan pengujian modul sistem, perbaikan bug, serta berkolaborasi dengan tim pengembang untuk memastikan aplikasi berjalan responsif dan optimal.</li>
         </ul>
       </div>
-    </section>
-
-    <!-- Proyek Unggulan -->
-    <section class="section">
-      <h2 class="section-title">Proyek Unggulan</h2>
-      <div class="item-block">
-        <div class="item-header">
-          <span class="item-title">IkkyToken dApp: Decentralized Application & Smart Contracts</span>
-          <span class="item-date">Solidity, Hardhat, React.js, Ethers.js</span>
-        </div>
-        <ul class="bullet-list">
-          <li>Menyusun, menguji, dan men-deploy smart contract berbasis <strong>Solidity</strong> menggunakan framework <strong>Hardhat</strong>.</li>
-          <li>Mengintegrasikan otentikasi dompet Web3 (MetaMask) untuk otorisasi dan penandatanganan transaksi on-chain yang aman.</li>
-          <li>Membangun UI interaktif dengan <strong>React.js</strong> untuk pemantauan data token dan interaksi smart contract secara real-time.</li>
-        </ul>
-      </div>
-
-      <div class="item-block">
-        <div class="item-header">
-          <span class="item-title">Lestari Pekalongan: Platform Edukasi Lingkungan & Marketplace 3R</span>
-          <span class="item-date">PHP, CodeIgniter 4, MySQL, JavaScript</span>
-        </div>
-        <ul class="bullet-list">
-          <li>Mengembangkan arsitektur Model-View-Controller (MVC) modular untuk platform pengelolaan sampah terpadu dan katalog UMKM.</li>
-          <li>Merancang skema relasional <strong>MySQL</strong> yang efisien untuk data produk daur ulang, pelaporan warga, dan pencatatan transaksi.</li>
-        </ul>
-      </div>
-
-      <div class="item-block">
-        <div class="item-header">
-          <span class="item-title">LSP Sertify: Sistem Manajemen Uji Kompetensi Profesi</span>
-          <span class="item-date">PHP, MySQL, JavaScript, Bootstrap</span>
-        </div>
-        <ul class="bullet-list">
-          <li>Membangun platform digitalisasi administrasi sertifikasi mencakup registrasi asesi, penugasan asesor, dan penjadwalan ujian.</li>
-          <li>Menerapkan Role-Based Access Control (RBAC) bertingkat (Admin, Asesor, Asesi) demi akurasi data penilaian dan keamanan sistem.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Keahlian Teknis -->
-    <section class="section">
-      <h2 class="section-title">Keahlian Teknis (Technical Skills)</h2>
-      <table class="skills-table">
-        <tr>
-          <td class="skills-category">Bahasa Pemrograman:</td>
-          <td class="skills-list">PHP, JavaScript (ES6+), Solidity, HTML5, CSS3, SQL</td>
-        </tr>
-        <tr>
-          <td class="skills-category">Framework & Library:</td>
-          <td class="skills-list">CodeIgniter 4, React.js, Bootstrap, Node.js Environment</td>
-        </tr>
-        <tr>
-          <td class="skills-category">Blockchain & Web3:</td>
-          <td class="skills-list">Smart Contracts, Hardhat, Ethers.js, MetaMask Web3 Integration, OpenZeppelin</td>
-        </tr>
-        <tr>
-          <td class="skills-category">Basis Data & Tools:</td>
-          <td class="skills-list">MySQL, Relational DB Design, Git, GitHub, VS Code, Postman, RESTful API, Vercel</td>
-        </tr>
-      </table>
     </section>
 
     <!-- Pengalaman Organisasi -->
-    <section class="section" style="margin-bottom: 0;">
-      <h2 class="section-title">Kepemimpinan & Organisasi</h2>
-      <div class="item-block">
-        <div class="item-header">
-          <span class="item-title">Wakil Ketua — Himpunan Mahasiswa Informatika (HIMATIKA)</span>
-          <span class="item-date">November 2023 – Agustus 2024</span>
+    <section class="section">
+      <h2 class="section-title">Pengalaman Organisasi</h2>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">HIMATIKA (Himpunan Mahasiswa Informatika) ITSNU Pekalongan - Pekalongan, Indonesia</span>
+          <span class="entry-date">September 2023 - Agustus 2024</span>
         </div>
-        <ul class="bullet-list">
-          <li>Mengoordinasikan divisi kerja strategis dan menyelenggarakan program pelatihan teknis IT untuk peningkatan kompetensi coding mahasiswa.</li>
-          <li>Menginisiasi kemitraan kegiatan kampus serta mengelola kolaborasi tim lintas departemen secara adaptif dan terstruktur.</li>
+        <div class="entry-sub"><em>Wakil Ketua</em> (Bidang Hubungan Eksternal &mdash; SK Kepengurusan Tahun 2023&ndash;2024 tersedia di portofolio)</div>
+        <ul class="bullets">
+          <li>Mengoordinasikan dan mengevaluasi seluruh program kerja serta pergerakan divisi internal organisasi di bawah kepemimpinan ketua, memastikan setiap agenda kerja berjalan sesuai visi, misi, dan anggaran yang telah ditetapkan.</li>
+          <li>Memimpin penyusunan rencana strategis, pengelolaan administrasi, serta laporan pertanggungjawaban (LPJ) kegiatan tahunan himpunan mahasiswa.</li>
+          <li>Mengawasi pelaksanaan berbagai kegiatan akademik maupun non-akademik (seperti seminar teknologi, pelatihan coding, dan pengkaderan mahasiswa baru) guna meningkatkan kompetensi dan keaktifan mahasiswa Informatika.</li>
+          <li>Membangun komunikasi strategis, koordinasi, serta hubungan kemitraan dengan pihak birokrasi kampus, dosen program studi, dan elemen organisasi mahasiswa lainnya untuk kelancaran setiap program kerja.</li>
+          <li>Menjadi fasilitator dalam penyelesaian masalah internal organisasi serta memimpin jalannya koordinasi lintas divisi guna memperkuat soliditas pengurus.</li>
         </ul>
       </div>
+    </section>
+
+    <!-- Proyek Unggulan (seluruh 3 proyek lama + 4 proyek baru dari portofolio) -->
+    <section class="section page-break">
+      <h2 class="section-title">Proyek Unggulan</h2>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">IkkyToken Web3 dApp | Solidity, React.js, Hardhat, Ethers.js</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-links">
+          Demo: <a href="https://ikky-token-d-app.vercel.app">ikky-token-d-app.vercel.app</a> |
+          Kode: <a href="https://github.com/ikkymchmddev/IkkyToken-DApp">github.com/ikkymchmddev/IkkyToken-DApp</a>
+        </div>
+        <ul class="bullets">
+          <li>Merancang dan mengimplementasikan smart contract ERC-20 terdesentralisasi dengan fitur <em>permanent owner-renounce</em> guna menjamin keamanan dan transparansi protokol.</li>
+          <li>Membangun antarmuka dApp yang responsif terintegrasi dengan Web3 provider (MetaMask) untuk memfasilitasi interaksi pengguna secara real-time.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Lestari Pekalongan (WLP): 1 Desa 1 Bank Sampah | Next.js 16, TypeScript, Supabase, Tailwind CSS</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-links">
+          Demo: <a href="https://website-lestari-pekalongan.vercel.app/">website-lestari-pekalongan.vercel.app</a> |
+          Kode: <a href="https://github.com/ikkymchmddev/Website-Lestari-Pekalongan">github.com/ikkymchmddev/Website-Lestari-Pekalongan</a>
+        </div>
+        <ul class="bullets">
+          <li>Mengembangkan platform edukasi pilah sampah, pelacakan donasi, direktori Bank Sampah desa, dan e-commerce produk daur ulang Kabupaten Pekalongan berbasis arsitektur <em>cloud-native</em> Next.js 16 (App Router) &amp; Zod.</li>
+          <li>Merancang basis data Supabase PostgreSQL (9 tabel inti, view agregasi, Row Level Security) serta autentikasi &amp; RBAC 3 peran (<em>warga</em>, <em>pkk_desa</em>, <em>admin_kabupaten</em>) lengkap dengan penyimpanan media di Supabase Storage.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">AI Invoice &amp; Kwitansi Generator | React, Vite, Tailwind CSS, Gemini API, jsPDF, SheetJS</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-links">
+          Demo: <a href="https://ai-invoice-kwitansi-generator.vercel.app/">ai-invoice-kwitansi-generator.vercel.app</a> |
+          Kode: <a href="https://github.com/ikkymchmddev/ai-invoice-kwitansi-generator">github.com/ikkymchmddev/ai-invoice-kwitansi-generator</a>
+        </div>
+        <ul class="bullets">
+          <li>Membangun aplikasi web full-stack ringan untuk membuat Invoice &amp; Kwitansi format A4 dari deskripsi bahasa Indonesia melalui Vercel Serverless Function + Gemini AI (dengan fallback parser lokal otomatis).</li>
+          <li>Mendukung perhitungan diskon, DP, pajak, metode pembayaran, serta ekspor instan ke dokumen PDF A4 (jsPDF), Excel (.xlsx), dan CSV (SheetJS).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">MenuKita QR: Menu Digital &amp; Bio-Link UMKM | React, Vite, Tailwind CSS, Supabase, QR Code</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-links">
+          Demo: <a href="https://generator-menu-digital-qr-dan-bio-l.vercel.app/">generator-menu-digital-qr-dan-bio-l.vercel.app</a> |
+          Kode: <a href="https://github.com/ikkymchmddev/Generator-Menu-Digital-QR-dan-Bio-Link-UMKM">github.com/ikkymchmddev/Generator-Menu-Digital-QR-dan-Bio-Link-UMKM</a>
+        </div>
+        <ul class="bullets">
+          <li>Mengembangkan aplikasi web multi-user dengan autentikasi email/password dan Row Level Security (Supabase) sehingga pemilik UMKM dapat mengelola banyak toko/cabang serta foto produk di Supabase Storage.</li>
+          <li>Menyediakan katalog publik tanpa login via QR Code instan/link pendek dan alur pemesanan terintegrasi langsung ke WhatsApp.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Web CamScanner: Document Scanner &amp; PDF Builder | React, Canvas API, jsPDF, Tesseract.js</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-links">
+          Demo: <a href="https://scannerby-ikkymchmd.vercel.app/">scannerby-ikkymchmd.vercel.app</a> |
+          Kode: <a href="https://github.com/ikkymchmddev/Web-CamScanner-Document-Scanner-dan-PDF-Builder">github.com/ikkymchmddev/Web-CamScanner-Document-Scanner-dan-PDF-Builder</a>
+        </div>
+        <ul class="bullets">
+          <li>Membangun pemindai dokumen 100% <em>client-side</em> di browser tanpa backend sehingga privasi pengguna terjaga, mendukung kamera HP, drag-and-drop, dan file upload.</li>
+          <li>Mengimplementasikan editor crop perspektif 4 titik dengan loupe pembesar, filter peningkatan hasil scan, OCR opsional (Tesseract.js), serta ekspor PDF multi-halaman (jsPDF).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">Lestari Pekalongan (Versi Awal) | PHP, CodeIgniter 4, MySQL, Bootstrap</span>
+          <span class="entry-date">2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Membangun platform sistem informasi berbasis web untuk pengolahan data dan pelaporan lingkungan secara terstruktur.</li>
+          <li>Merancang struktur basis data relasional MySQL serta mengoptimalkan alur kerja backend untuk performa akses yang efisien.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="entry-title">LSP Sertify | PHP, CodeIgniter 4, JavaScript, MySQL, Bootstrap</span>
+          <span class="entry-date">2025</span>
+        </div>
+        <div class="entry-links">
+          Demo: <a href="https://lsp-sertify.vercel.app">lsp-sertify.vercel.app</a> |
+          Kode: <a href="https://github.com/ikkymchmddev/lsp_sertify">github.com/ikkymchmddev/lsp_sertify</a>
+        </div>
+        <ul class="bullets">
+          <li>Mengembangkan aplikasi manajemen sertifikasi profesi guna mempermudah proses pendaftaran, penilaian, dan penerbitan sertifikat digital.</li>
+          <li>Mengintegrasikan sistem otentikasi multi-user serta mengimplementasikan modul pelaporan berbasis web.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sertifikasi & Pelatihan -->
+    <section class="section">
+      <h2 class="section-title">Sertifikasi &amp; Pelatihan</h2>
+      <ul class="cert-list">
+        <li>
+          <div class="cert-row">
+            <span><strong>Pemrogram Web Muda (Junior Web Programmer)</strong> &mdash; BNSP / LSP LPK TIKOM</span>
+            <span class="cert-date">Sep 2026 &ndash; Sep 2029</span>
+          </div>
+        </li>
+        <li>
+          <div class="cert-row">
+            <span><strong>Bootcamp Kilat Full-Stack Web Developer</strong> &mdash; harisenin.com</span>
+            <span class="cert-date">22 &ndash; 23 Okt 2026</span>
+          </div>
+        </li>
+        <li>
+          <div class="cert-row">
+            <span><strong>Mengoperasikan Aplikasi Office Dasar (40 JP: Word, Excel, PowerPoint)</strong> &mdash; BBPVP Semarang (Kemnaker RI)</span>
+            <span class="cert-date">8 &ndash; 12 Okt 2026</span>
+          </div>
+        </li>
+        <li>
+          <div class="cert-row">
+            <span><strong>AI Productivity &amp; AI API Integration for Developers</strong> &mdash; Hacktiv8</span>
+            <span class="cert-date">Sep 2026</span>
+          </div>
+        </li>
+        <li>
+          <div class="cert-row">
+            <span><strong>RevoU Coding Camp: Software Engineering</strong> &mdash; RevoU</span>
+            <span class="cert-date">Agu &ndash; Sep 2026</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Penghargaan -->
+    <section class="section">
+      <h2 class="section-title">Penghargaan</h2>
+      <ul class="bullets">
+        <li><strong>Mahasiswa Terbaik Non-Akademik Prodi Informatika</strong> WISUDA V Program Ahli Madya ke-5 dan Program Sarjana ke-4 Institut Teknologi dan Sains Nahdlatul Ulama Pekalongan (29 September 2026).</li>
+      </ul>
+    </section>
+
+    <!-- Kemampuan -->
+    <section class="section" style="margin-bottom: 0;">
+      <h2 class="section-title">Kemampuan</h2>
+      <div class="skills-subheading">Hard Skills</div>
+      <ul class="bullets">
+        <li><strong>Pengembangan Web &amp; Pemrograman:</strong> PHP, JavaScript, TypeScript, HTML, CSS, CodeIgniter 4 (CI4), React.js, Next.js 16, Vite, Tailwind CSS, Bootstrap.</li>
+        <li><strong>Blockchain &amp; Web3:</strong> Solidity, Smart Contracts (ERC-20), Hardhat, Ethers.js, OpenZeppelin, MetaMask (Web3 dApp).</li>
+        <li><strong>Basis Data &amp; Manajemen Sistem:</strong> MySQL, PostgreSQL, Supabase (Auth, RLS, Storage), Database Management, Desain Skema Basis Data.</li>
+        <li><strong>AI, LLM &amp; Prompt Engineering:</strong> Gemini API, ChatGPT, Claude, Vibe Coding, Prompt Engineering, penggunaan AI coding assistants.</li>
+        <li><strong>Office &amp; Productivity:</strong> Microsoft Office (Word, Excel, PowerPoint), jsPDF, SheetJS, pengolahan data &amp; pelaporan digital.</li>
+        <li><strong>Perangkat &amp; Lingkungan Pengembangan:</strong> Visual Studio Code, Postman, Git, GitHub, REST API, Vercel, Expo Snack.</li>
+      </ul>
+
+      <div class="skills-subheading" style="margin-top: 6px;">Soft Skills</div>
+      <ul class="bullets">
+        <li>Kepemimpinan (Leadership) &bull; Berpikir Analitis &amp; Solutif &bull; Manajemen Waktu &bull; Komunikasi Publik/Moderasi &bull; Kerja Sama Tim.</li>
+      </ul>
     </section>
   </div>
 </body>
