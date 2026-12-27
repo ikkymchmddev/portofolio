@@ -2209,7 +2209,7 @@ textarea {
 /* Toast Notifications */
 .toast-container {
   position: fixed;
-  bottom: 78px;
+  bottom: 24px;
   right: 24px;
   z-index: 2000;
   display: flex;
@@ -2250,64 +2250,6 @@ textarea {
     transform: translateX(0);
     opacity: 1;
   }
-}
-
-/* Floating Background Music Toggle */
-.music-toggle-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 1500;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--bg-card);
-  border: 1px solid var(--bg-card-border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: var(--shadow-md);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.music-toggle-btn:hover {
-  border-color: var(--bg-card-border-hover);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
-}
-
-.music-toggle-btn.is-playing {
-  border-color: rgba(6, 182, 212, 0.45);
-  box-shadow: 0 0 22px -6px rgba(6, 182, 212, 0.45), var(--shadow-md);
-}
-
-.music-toggle-btn.is-missing {
-  opacity: 0.7;
-}
-
-.music-icon {
-  width: 19px;
-  height: 19px;
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.music-icon-on {
-  display: none;
-  color: var(--accent-cyan);
-}
-
-.music-toggle-btn.is-playing .music-icon-off {
-  display: none;
-}
-
-.music-toggle-btn.is-playing .music-icon-on {
-  display: block;
 }
 
 /* =========================================================
@@ -2499,15 +2441,8 @@ textarea {
     gap: 8px;
   }
 
-  .music-toggle-btn {
-    bottom: 16px;
-    right: 16px;
-    width: 42px;
-    height: 42px;
-  }
-
   .toast-container {
-    bottom: 68px;
+    bottom: 16px;
     right: 16px;
   }
 

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Dokumen — Rizqi Muchamad Anafis Tontowi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 48px;
+    }
+
+    /* Sticky glassmorphic top toolbar (matches cv-ats.html) */
+    .doc-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: rgba(10, 13, 20, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .doc-toolbar-left,
+    .doc-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .doc-toolbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .doc-toolbar-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 48vw;
+    }
+
+    .doc-toolbar-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 2px 9px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .doc-tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .doc-tb-btn:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(99, 102, 241, 0.6);
+    }
+
+    .doc-tb-btn-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #8b5cf6 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .doc-tb-btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .doc-note-banner {
+      max-width: 960px;
+      margin: 18px auto 0 auto;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      color: #bae6fd;
+      font-size: 12.5px;
+      text-align: center;
+      width: calc(100% - 32px);
+    }
+
+    .doc-note-banner a {
+      color: #67e8f9;
+      font-weight: 600;
+    }
+
+    /* Sheet container */
+    .pages-wrap {
+      width: calc(100% - 32px);
+      max-width: 820px;
+      margin: 22px auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .pages-wrap.is-landscape {
+      max-width: 1040px;
+    }
+
+    .pages-wrap.is-zoomed {
+      max-width: none;
+      width: 100%;
+      overflow-x: auto;
+      padding: 0 16px;
+    }
+
+    .page-sheet {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      cursor: zoom-in;
+      transition: width 0.2s ease;
+    }
+
+    .pages-wrap.is-zoomed .page-sheet {
+      width: 1320px;
+      max-width: none;
+      cursor: zoom-out;
+    }
+
+    .page-sheet img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .page-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.02em;
+      margin-top: -12px;
+    }
+
+    /* Empty / missing state */
+    .doc-empty {
+      max-width: 520px;
+      margin: 80px auto;
+      padding: 36px 28px;
+      text-align: center;
+      background: rgba(20, 27, 45, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      width: calc(100% - 32px);
+    }
+
+    .doc-empty h1 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .doc-empty p {
+      font-size: 0.92rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 640px) {
+      .doc-toolbar {
+        padding: 10px 14px;
+      }
+
+      .doc-toolbar-title {
+        max-width: 62vw;
+        font-size: 12.5px;
+      }
+
+      [hidden] {
+      display: none !important;
+    }
+
+    .doc-tb-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .pages-wrap {
+        width: calc(100% - 20px);
+        margin-top: 16px;
+        gap: 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .doc-toolbar,
+      .doc-note-banner,
+      .page-label {
+        display: none !important;
+      }
+
+      .pages-wrap {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        gap: 0;
+      }
+
+      .page-sheet {
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+        cursor: default;
+      }
+
+      .page-sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .page-sheet img {
+        width: 100%;
+        max-height: 100vh;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-toolbar" role="navigation" aria-label="Aksi Dokumen">
+    <div class="doc-toolbar-left">
+      <a href="index.html#documents" class="doc-tb-btn" id="back-btn">&larr; Portofolio</a>
+      <div class="doc-toolbar-meta">
+        <span class="doc-toolbar-title" id="doc-title">Preview Dokumen</span>
+        <span class="doc-toolbar-pill" id="doc-page-count" hidden></span>
+      </div>
+    </div>
+    <div class="doc-toolbar-right">
+      <button type="button" class="doc-tb-btn" id="zoom-btn">Perbesar</button>
+      <button type="button" class="doc-tb-btn" id="print-btn" onclick="window.print()">Cetak / Simpan PDF</button>
+      <a href="#" class="doc-tb-btn doc-tb-btn-primary" id="download-btn" download>Unduh</a>
+    </div>
+  </div>
+
+  <p class="doc-note-banner" id="doc-note" hidden></p>
+
+  <main class="pages-wrap" id="pages-wrap" aria-live="polite"></main>
+
+  <script>
+    const DOCUMENTS = {
+      'sk-himatika': {
+        title: 'SK Kepengurusan HIMATIKA 2023–2024',
+        downloadUrl: 'assets/docs/sk-kepengurusan-himatika.pdf',
+        downloadName: 'SK_Kepengurusan_HIMATIKA_2023-2024.pdf',
+        backUrl: 'index.html#experience',
+        landscape: false,
+        pages: [
+          'assets/docs/pages/sk-himatika-p1.jpg',
+          'assets/docs/pages/sk-himatika-p2.jpg'
+        ]
+      },
+      'ijazah': {
+        title: 'Ijazah S1 Informatika (S.Kom) — ITSNU Pekalongan',
+        downloadUrl: 'assets/docs/ijazah-sk-kom-watermark.pdf',
+        downloadName: 'Ijazah_S1_Informatika_Rizqi_Watermark.pdf',
+        backUrl: 'index.html#experience',
+        landscape: true,
+        note: 'Versi watermark / preview aman publik (data sensitif disembunyikan). Dokumen asli tanpa watermark dapat diminta melalui <a href="mailto:ikkymchmd@gmail.com">ikkymchmd@gmail.com</a>.',
+        pages: [
+          'assets/docs/pages/ijazah-p1.jpg'
+        ]
+      },
+      'terbaik-non-akademik': {
+        title: 'Sertifikat Wisudawan / Mahasiswa Terbaik Non-Akademik',
+        downloadUrl: 'assets/docs/sertifikat-terbaik-non-akademik.pdf',
+        downloadName: 'sertifikat-terbaik-non-akademik.pdf',
+        backUrl: 'index.html#documents',
+        landscape: false,
+        pages: [
+          'assets/docs/pages/terbaik-non-akademik-p1.jpg'
+        ]
+      },
+      'lpk-tikom': {
+        title: 'Sertifikat Kompetensi Junior Web Programmer — BNSP / LPK TIKOM',
+        downloadUrl: 'assets/docs/sertifikat-lpk-tikom.pdf',
+        downloadName: 'sertifikat-lpk-tikom.pdf',
+        backUrl: 'index.html#documents',
+        landscape: false,
+        note: 'Versi preview aman publik (nomor seri & barcode disembunyikan). Dokumen asli dapat diminta melalui <a href="mailto:ikkymchmd@gmail.com">ikkymchmd@gmail.com</a>.',
+        pages: [
+          'assets/docs/pages/lpk-tikom-p1.jpg'
+        ]
+      },
+      'aplikasi-office': {
+        title: 'Pelatihan Mengoperasikan Aplikasi Office Dasar (40 JP)',
+        downloadUrl: 'assets/docs/sertifikat-aplikasi-office.pdf',
+        downloadName: 'sertifikat-aplikasi-office.pdf',
+        backUrl: 'index.html#documents',
+        landscape: false,
+        pages: [
+          'assets/docs/pages/aplikasi-office-p1.jpg',
+          'assets/docs/pages/aplikasi-office-p2.jpg'
+        ]
+      },
+      'harisenin': {
+        title: 'Bootcamp Kilat Full-Stack Web Developer — harisenin.com',
+        downloadUrl: 'assets/docs/sertifikat-harisenin.jpg',
+        downloadName: 'sertifikat-harisenin.jpg',
+        backUrl: 'index.html#documents',
+        landscape: true,
+        pages: [
+          'assets/docs/sertifikat-harisenin.jpg'
+        ]
+      },
+      'hacktiv8': {
+        title: 'AI Productivity & AI API Integration — Hacktiv8',
+        downloadUrl: 'assets/docs/sertifikat-hacktiv8.jpg',
+        downloadName: 'sertifikat-hacktiv8.jpg',
+        backUrl: 'index.html#documents',
+        landscape: true,
+        pages: [
+          'assets/docs/sertifikat-hacktiv8.jpg'
+        ]
+      },
+      'revou': {
+        title: 'RevoU Coding Camp: Software Engineering',
+        downloadUrl: 'assets/docs/sertifikat-revou.jpg',
+        downloadName: 'sertifikat-revou.jpg',
+        backUrl: 'index.html#documents',
+        landscape: true,
+        pages: [
+          'assets/docs/sertifikat-revou.jpg'
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = (params.get('doc') || '').trim().toLowerCase();
+
+    if (key === 'cv') {
+      window.location.replace('cv-ats.html');
+    }
+
+    const doc = DOCUMENTS[key];
+    const wrap = document.getElementById('pages-wrap');
+    const titleEl = document.getElementById('doc-title');
+    const countEl = document.getElementById('doc-page-count');
+    const backBtn = document.getElementById('back-btn');
+    const dlBtn = document.getElementById('download-btn');
+    const noteEl = document.getElementById('doc-note');
+    const zoomBtn = document.getElementById('zoom-btn');
+    const printBtn = document.getElementById('print-btn');
+
+    if (!doc) {
+      titleEl.textContent = 'Dokumen Tidak Ditemukan';
+      dlBtn.hidden = true;
+      zoomBtn.hidden = true;
+      printBtn.hidden = true;
+      wrap.innerHTML = `
+        <div class="doc-empty">
+          <h1>Dokumen tidak ditemukan</h1>
+          <p>Tautan dokumen tidak valid atau belum tersedia. Silakan kembali ke halaman portofolio untuk memilih dokumen.</p>
+          <a href="index.html#documents" class="doc-tb-btn doc-tb-btn-primary">&larr; Kembali ke Portofolio</a>
+        </div>
+      `;
+    } else {
+      document.title = `${doc.title} — Preview Dokumen`;
+      titleEl.textContent = doc.title;
+      backBtn.href = doc.backUrl;
+      dlBtn.href = doc.downloadUrl;
+      dlBtn.setAttribute('download', doc.downloadName);
+
+      if (doc.landscape) {
+        wrap.classList.add('is-landscape');
+      }
+
+      if (doc.note) {
+        noteEl.innerHTML = doc.note;
+        noteEl.hidden = false;
+      }
+
+      const total = doc.pages.length;
+      countEl.textContent = `${total} Halaman`;
+      countEl.hidden = false;
+
+      const toggleZoom = () => {
+        const zoomed = wrap.classList.toggle('is-zoomed');
+        zoomBtn.textContent = zoomed ? 'Perkecil' : 'Perbesar';
+      };
+
+      zoomBtn.addEventListener('click', toggleZoom);
+
+      doc.pages.forEach((src, idx) => {
+        const sheet = document.createElement('div');
+        sheet.className = 'page-sheet';
+        sheet.addEventListener('click', toggleZoom);
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${doc.title} — Halaman ${idx + 1}`;
+        img.loading = idx === 0 ? 'eager' : 'lazy';
+        sheet.appendChild(img);
+        wrap.appendChild(sheet);
+
+        if (total > 1) {
+          const label = document.createElement('div');
+          label.className = 'page-label';
+          label.textContent = `Halaman ${idx + 1} dari ${total}`;
+          wrap.appendChild(label);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

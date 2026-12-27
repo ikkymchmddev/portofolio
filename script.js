@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initDocumentCards();
   initTimelineDocumentation();
-  initBackgroundMusic();
   initBackToTop();
 });
 
@@ -783,7 +782,12 @@ function initDocumentCards() {
             tempLink.click();
             tempLink.remove();
           } else {
-            window.open(src, '_blank', 'noopener,noreferrer');
+            const targetHref = btn.getAttribute('href') || src;
+            if (btn.getAttribute('target') === '_blank') {
+              window.open(targetHref, '_blank', 'noopener,noreferrer');
+            } else {
+              window.location.href = targetHref;
+            }
           }
         }
       });
@@ -841,7 +845,12 @@ function initDocumentCards() {
           tempLink.click();
           tempLink.remove();
         } else {
-          window.open(src, '_blank', 'noopener,noreferrer');
+          const targetHref = link.getAttribute('href') || src;
+          if (link.getAttribute('target') === '_blank') {
+            window.open(targetHref, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.href = targetHref;
+          }
         }
       }
     });
@@ -989,135 +998,6 @@ function initTimelineDocumentation() {
       mountDocCard();
     }
   });
-}
-
-/* =========================================================
-   12. Pemutar Musik Latar (.mp3 Lokal + Smart Autoplay)
-   ========================================================= */
-function initBackgroundMusic() {
-  const audio = document.getElementById('bgm-audio');
-  const toggleBtn = document.getElementById('music-toggle-btn');
-  if (!audio || !toggleBtn) return;
-
-  const canProbe = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-  const src = audio.getAttribute('src') || 'assets/audio/bgm.mp3';
-
-  audio.volume = 0.35;
-
-  let isMissing = false;
-  let gestureListenerAttached = false;
-  const gestureEvents = ['click', 'pointerup', 'touchend', 'keydown'];
-
-  const updateUI = (playing) => {
-    toggleBtn.classList.toggle('is-playing', playing);
-    toggleBtn.setAttribute('aria-pressed', String(playing));
-    toggleBtn.setAttribute('aria-label', playing ? 'Nonaktifkan musik latar' : 'Nyalakan musik latar');
-    toggleBtn.title = isMissing
-      ? 'File assets/audio/bgm.mp3 belum ditambahkan'
-      : (playing ? 'Klik untuk menonaktifkan musik latar' : 'Klik untuk menyalakan musik latar');
-  };
-
-  const markMissing = () => {
-    isMissing = true;
-    toggleBtn.classList.add('is-missing');
-    updateUI(false);
-    detachGestureFallback();
-  };
-
-  const onFirstGesture = (e) => {
-    if (toggleBtn.contains(e.target)) return;
-    if (isMissing || localStorage.getItem('bgmMuted') === 'true') {
-      detachGestureFallback();
-      return;
-    }
-    tryPlay(true);
-  };
-
-  const attachGestureFallback = () => {
-    if (gestureListenerAttached || isMissing) return;
-    gestureListenerAttached = true;
-    gestureEvents.forEach(evt => {
-      document.addEventListener(evt, onFirstGesture, { capture: true, passive: true });
-    });
-  };
-
-  const detachGestureFallback = () => {
-    if (!gestureListenerAttached) return;
-    gestureListenerAttached = false;
-    gestureEvents.forEach(evt => {
-      document.removeEventListener(evt, onFirstGesture, { capture: true });
-    });
-  };
-
-  const tryPlay = (silent = false) => {
-    if (isMissing) {
-      if (!silent) {
-        showToast('File musik belum ditambahkan. Simpan file MP3 di assets/audio/bgm.mp3');
-      }
-      return;
-    }
-
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => {
-          updateUI(true);
-          detachGestureFallback();
-          if (!silent) showToast('Musik latar diaktifkan');
-        })
-        .catch(err => {
-          updateUI(false);
-          if (err && err.name === 'NotAllowedError') {
-            attachGestureFallback();
-          } else if (err && (err.name === 'NotSupportedError' || audio.error)) {
-            markMissing();
-            if (!silent) {
-              showToast('File musik belum ditambahkan. Simpan file MP3 di assets/audio/bgm.mp3');
-            }
-          }
-        });
-    }
-  };
-
-  audio.addEventListener('play', () => {
-    updateUI(true);
-    detachGestureFallback();
-  });
-  audio.addEventListener('pause', () => updateUI(false));
-  audio.addEventListener('error', markMissing);
-
-  toggleBtn.addEventListener('click', () => {
-    if (isMissing) {
-      showToast('File musik belum ditambahkan. Simpan file MP3 di assets/audio/bgm.mp3');
-      return;
-    }
-
-    if (audio.paused) {
-      localStorage.setItem('bgmMuted', 'false');
-      tryPlay(false);
-    } else {
-      localStorage.setItem('bgmMuted', 'true');
-      detachGestureFallback();
-      audio.pause();
-      showToast('Musik latar dinonaktifkan');
-    }
-  });
-
-  // Coba langsung putar saat halaman dimuat; jika diblokir browser,
-  // putar otomatis pada klik/tap/tombol pertama pengunjung di halaman.
-  updateUI(!audio.paused);
-  if (localStorage.getItem('bgmMuted') !== 'true') {
-    tryPlay(true);
-  }
-
-  // Jika file audio ternyata belum ada di server (404), tandai secara halus.
-  if (canProbe) {
-    fetch(src, { method: 'HEAD', cache: 'no-store' })
-      .then(res => {
-        if (!res.ok) markMissing();
-      })
-      .catch(() => {});
-  }
 }
 
 /* =========================================================

@@ -177,12 +177,104 @@
       flex-shrink: 0;
     }
 
+    /* Screen-only toolbar & A4 sheet framing */
+    .cv-toolbar {
+      display: none;
+    }
+
+    @media screen {
+      body {
+        background: #0f172a;
+        padding-bottom: 40px;
+      }
+
+      .cv-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 20px;
+        background: rgba(10, 13, 20, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #f8fafc;
+      }
+
+      .cv-toolbar-left,
+      .cv-toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .cv-toolbar-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #cbd5e1;
+      }
+
+      .cv-tb-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 9999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(30, 41, 59, 0.85);
+        color: #f8fafc;
+        font-family: inherit;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .cv-tb-btn:hover {
+        background: rgba(51, 65, 85, 0.95);
+        border-color: rgba(99, 102, 241, 0.6);
+      }
+
+      .cv-tb-btn-primary {
+        background: linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #8b5cf6 100%);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .cv-tb-btn-primary:hover {
+        opacity: 0.92;
+      }
+
+      .cv-container {
+        width: calc(100% - 32px);
+        max-width: 210mm;
+        margin: 24px auto 0 auto;
+        padding: 13mm 15mm;
+        background: #ffffff;
+        border-radius: 6px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+    }
+
     @media print {
       body {
         background: #ffffff;
       }
+      .cv-toolbar {
+        display: none !important;
+      }
       .cv-container {
         max-width: none;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
       }
       .page-break {
         break-before: page;
@@ -192,12 +284,23 @@
   </style>
 </head>
 <body>
+  <div class="cv-toolbar" role="navigation" aria-label="Aksi CV">
+    <div class="cv-toolbar-left">
+      <a href="index.html" class="cv-tb-btn">&larr; Portofolio</a>
+      <span class="cv-toolbar-title">Preview CV &mdash; Rizqi Muchamad Anafis Tontowi</span>
+    </div>
+    <div class="cv-toolbar-right">
+      <button type="button" class="cv-tb-btn" onclick="window.print()">Cetak / Simpan PDF</button>
+      <a href="assets/CV_RizqiMuchamadAnafisTontowi.pdf" download="CV_RizqiMuchamadAnafisTontowi.pdf" class="cv-tb-btn cv-tb-btn-primary">Unduh PDF</a>
+    </div>
+  </div>
+
   <div class="cv-container">
     <!-- Header -->
     <header class="header">
       <div class="name">Rizqi Muchamad Anafis Tontowi</div>
       <div class="contact-line">
-        Pekalongan, Jawa Tengah, ID | +62 87829451012 | <a href="mailto:ikkymchmd@gmail.com">ikkymchmd@gmail.com</a>
+        Pekalongan, Jawa Tengah, ID | +62 87829341012 | <a href="mailto:ikkymchmd@gmail.com">ikkymchmd@gmail.com</a>
       </div>
       <div class="contact-line">
         <a href="https://www.linkedin.com/in/ikkymchmd">linkedin.com/in/ikkymchmd</a> |
